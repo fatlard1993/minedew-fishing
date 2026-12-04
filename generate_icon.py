@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-"""Generate Minedew Fishing's mod menu icon: the vanilla fishing rod.
+"""Generate Minedew Fishing's mod menu icon: the fight itself.
+
+The mod's own minigame HUD, laid out the way MinigameHud composes it: the
+water column (track.png) with the player's bobber bar in it, glowing the
+"on fish" green because the fish marker (fish.png) is inside it, and the catch
+gauge (gauge.png filled with gauge_fill.png from the bottom) four pixels to its
+right. A line in vanilla string's colour drops in from the top to the fish's
+mouth, so it reads as a hooked fish. Everything is drawn at 1x in HUD
+coordinates and scaled x3 nearest neighbour.
+
+The in-game track is 150px tall, too tall for 128 at x3, so it is shortened to
+a 36 row water column: whole rows picked out of the real texture across its
+full depth (light at the top, dark at the bottom), with a tick line every 12
+rows as the texture has. The gauge fill is shortened the same way.
 
 Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
 the same script generated art approach as the rest of the suite. Deterministic:
-re-running produces identical bytes. Source pixels are read straight out of the
-vanilla Minecraft jar and scaled nearest neighbour, never smoothed.
+re-running produces identical bytes.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
@@ -193,10 +205,141 @@ def scale(pixels, n):
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
+GUI = os.path.join(HERE, "src/main/resources/assets/minedew-fishing/textures/gui")
+
+# MinigameHud's own numbers
+TRACK_BORDER = 3
+GAUGE_GAP = 4
+BOBBER_INSET = 1
+BOBBER_ON_FISH = (0x59, 0xE8, 0x6A, 0x99)   # BOBBER_COLOR_ON_FISH, #AARRGGBB 9959E86A
+
+SCALE = 3
+INNER = 36          # shortened water column, in texture rows
+FISH_ROW = 19       # fish marker centre, rows down the column
+BOBBER_TOP = 11
+BOBBER_H = 15
+PROGRESS = 0.72     # catch gauge fill
+
+
+def mod_texture(name):
+    with open(os.path.join(GUI, name + ".png"), "rb") as f:
+        return decode_png(f.read())
+
+
+def over(dst, src):
+    """Source-over alpha compositing of one RGBA pixel onto another."""
+    sa, da = src[3], dst[3]
+    if sa == 255 or da == 0:
+        return src if sa else dst
+    if sa == 0:
+        return dst
+    out_a = sa + da * (255 - sa) / 255.0
+    rgb = tuple(int(round((s * sa + d * da * (255 - sa) / 255.0) / out_a))
+                for s, d in zip(src[:3], dst[:3]))
+    return rgb + (int(round(out_a)),)
+
+
+def blank(w, h):
+    return [[CLEAR] * w for _ in range(h)]
+
+
+def paste(canvas, img, x0, y0):
+    for y, row in enumerate(img):
+        for x, px in enumerate(row):
+            cx, cy = x0 + x, y0 + y
+            if px[3] and 0 <= cx < len(canvas[0]) and 0 <= cy < len(canvas):
+                canvas[cy][cx] = over(canvas[cy][cx], px)
+
+
+def short_track(inner):
+    """track.png with its 144 row water column cut down to `inner` rows: each
+    row is a real row of the texture, sampled across the whole depth so the
+    light-to-dark water survives, and the tick lines (every 12th row, starting
+    at row 9) are kept on a 12 row rhythm."""
+    t = mod_texture("track")
+    rows = []
+    for i in range(inner):
+        r = TRACK_BORDER + (i * 144) // inner
+        if i % 12 == 6:
+            r = 9 + 12 * round((r - 9) / 12)    # nearest real tick row
+        elif (r - 9) % 12 == 0:
+            r -= 1                              # a plain water row instead
+        rows.append(t[r])
+    return t[:TRACK_BORDER] + rows + t[-TRACK_BORDER:]
+
+
+def short_gauge(inner, progress):
+    """gauge.png shortened to an `inner` row slot, filled from the bottom with
+    gauge_fill.png's rows picked across its full red-to-green gradient: the
+    bottom of the art shows, as MinigameHud's texture-v trick shows it."""
+    g = mod_texture("gauge")
+    fill = mod_texture("gauge_fill")
+    slot = [list(g[2]) for _ in range(inner)]
+    filled = round(progress * inner)
+    for i in range(inner - filled, inner):
+        src = fill[(i * len(fill)) // inner]
+        slot[i] = [slot[i][0]] + list(src) + [slot[i][-1]]
+    return g[:2] + slot + g[-2:]
+
+
+def minigame():
+    """The HUD at 1x, in MinigameHud's layout."""
+    track = short_track(INNER)
+    track_w = len(track[0])
+    inner_w = track_w - 2 * TRACK_BORDER
+    gauge = short_gauge(INNER, PROGRESS)
+    hud = blank(track_w + GAUGE_GAP + len(gauge[0]), len(track))
+    paste(hud, track, 0, 0)
+    bobber_w = inner_w - 2 * BOBBER_INSET
+    paste(hud, [[BOBBER_ON_FISH] * bobber_w for _ in range(BOBBER_H)],
+          TRACK_BORDER + BOBBER_INSET, TRACK_BORDER + BOBBER_TOP)
+    fish = mod_texture("fish")
+    fish_x = TRACK_BORDER + (inner_w - len(fish[0])) // 2
+    fish_y = TRACK_BORDER + FISH_ROW - len(fish) // 2
+    paste(hud, fish, fish_x, fish_y)
+    paste(hud, gauge, track_w + GAUGE_GAP, 0)
+    return hud, (fish_x, fish_y), fish
+
+
+def fish_mouth(fish):
+    """The fish marker's dark eye/mouth pixel, the leftmost opaque near-black one."""
+    best = None
+    for y, row in enumerate(fish):
+        for x, px in enumerate(row):
+            if px[3] and sum(px[:3]) < 120 and (best is None or x < best[0]):
+                best = (x, y)
+    return best
+
+
+def string_colour():
+    """Vanilla string's body colour, the most common light pixel of item/string.png."""
+    counts = {}
+    for row in vanilla("item/string.png"):
+        for px in row:
+            if px[3] and sum(px[:3]) > 450:
+                counts[px] = counts.get(px, 0) + 1
+    return min(counts, key=lambda px: (-counts[px], sum(px[:3])))
+
+
 def build_icon():
-    """The mod ships no textures of its own, and its whole subject is the rod,
-    so the icon is the vanilla fishing rod at eight times size."""
-    return scale(vanilla("item/fishing_rod.png"), 8)
+    hud, (fish_x, fish_y), fish = minigame()
+    # the line, in HUD coordinates: from above the frame straight down to the mouth
+    line = string_colour()
+    mx, my = fish_mouth(fish)
+    lx, ly = fish_x + mx, fish_y + my
+    for y in range(0, ly):
+        hud[y][lx] = line
+
+    icon = blank(128, 128)
+    big = scale(hud, SCALE)
+    ox = (128 - len(big[0])) // 2
+    oy = (128 - len(big)) // 2
+    # the line carries on up out of the frame to the icon's top edge
+    for y in range(0, oy):
+        for dx in range(SCALE):
+            icon[y][ox + lx * SCALE + dx] = line
+    paste(icon, big, ox, oy)
+    return icon
 
 
 if __name__ == "__main__":
