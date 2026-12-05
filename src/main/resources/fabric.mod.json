@@ -3,7 +3,7 @@
 	"id": "minedew-fishing",
 	"version": "${version}",
 	"name": "Minedew Fishing",
-	"description": "A Stardew Valley-style fishing minigame for Minecraft",
+	"description": "Each bite fought on a Stardew Valley-style bar, for thirty-three fish found where you cast",
 	"authors": [
 		"justfatlard"
 	],
