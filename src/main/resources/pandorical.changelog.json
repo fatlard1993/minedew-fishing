@@ -4,6 +4,11 @@
 		"Runs on the server, so a vanilla client can fish."
 	],
 	"versions": {
+		"1.2.6": [
+			"Needs Pandorical 15.17 or newer, the first that can dress a fish in its own skin, so an older one is refused at startup instead of failing at the first fish.",
+			"A mod menu icon: the fight on the mod's own HUD, the hooked fish inside the green bobber bar on the water column, the catch gauge filling beside it.",
+			"Describes itself in one short line of what it adds."
+		],
 		"1.2.5": [
 			"A bite on a client that cannot show the minigame no longer rolls a catch nobody fights for.",
 			"A catch still flying in when the world closes is handed over first, and nothing from one world's fishing is carried into the next."
