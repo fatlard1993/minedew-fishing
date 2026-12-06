@@ -4,6 +4,9 @@
 		"Runs on the server, so a vanilla client can fish."
 	],
 	"versions": {
+		"1.2.7": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.2.6": [
 			"Needs Pandorical 15.17 or newer, the first that can dress a fish in its own skin, so an older one is refused at startup instead of failing at the first fish.",
 			"A mod menu icon: the fight on the mod's own HUD, the hooked fish inside the green bobber bar on the water column, the catch gauge filling beside it.",
