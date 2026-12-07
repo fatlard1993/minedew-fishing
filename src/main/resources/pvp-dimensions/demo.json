@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Old Angler", "disguise": "minecraft:villager" },
     "name": "Minedew Fishing",
     "icon": "minecraft:fishing_rod",
     "about": [
