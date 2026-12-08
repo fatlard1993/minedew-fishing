@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -468,7 +467,7 @@ public final class FishingEncounterManager {
         if (encounter.hooked.species().isJunk()) {
             xp = MinigameTuning.XP_LANDED_JUNK;
         } else {
-            xp = MinigameTuning.XP_LANDED_BY_SIZE[Mth.clamp(encounter.hooked.size().difficulty(), 1, 4) - 1]
+            xp = MinigameTuning.XP_LANDED_BY_SIZE[Math.clamp(encounter.hooked.size().difficulty(), 1, 4) - 1]
                 + random.nextInt(MinigameTuning.XP_LANDED_SPREAD + 1);
             FishingStreaks.get(level.getServer()).landed(player.getUUID());
         }
@@ -716,7 +715,7 @@ public final class FishingEncounterManager {
 
             // Never further than what is left, so it cannot sail past and have to come back:
             // that overshoot is what the arrival radius had to be widened to hide.
-            double speed = Math.min(distance, Mth.clamp(distance * 0.25,
+            double speed = Math.min(distance, Math.clamp(distance * 0.25,
                 CATCH_FLIGHT_MIN_SPEED, CATCH_FLIGHT_MAX_SPEED));
             Vec3 step = to.scale(speed / distance);
 

@@ -3,7 +3,6 @@ package com.minedew.fishing.encounter;
 import com.minedew.fishing.fish.FishMotion;
 import com.minedew.fishing.fish.HookedCatch;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 /**
@@ -108,7 +107,7 @@ public class FishingEncounter {
         this.player = player;
         this.hookEntityId = hookEntityId;
         this.hooked = hooked;
-        this.difficulty = Mth.clamp(hooked.difficulty(), 1, 4);
+        this.difficulty = Math.clamp(hooked.difficulty(), 1, 4);
         this.ease = com.minedew.fishing.FishingDifficulty.of(player);
         this.random = random;
 
@@ -249,7 +248,7 @@ public class FishingEncounter {
             : MinigameTuning.BOBBER_GRAVITY;
         this.bobberVelocity -= gravity;
         this.bobberVelocity *= MinigameTuning.BOBBER_DAMPING;
-        this.bobberVelocity = Mth.clamp(this.bobberVelocity,
+        this.bobberVelocity = Math.clamp(this.bobberVelocity,
             -MinigameTuning.BOBBER_TERMINAL_SPEED, MinigameTuning.BOBBER_TERMINAL_SPEED);
         this.bobberPosition += this.bobberVelocity;
 
@@ -273,7 +272,7 @@ public class FishingEncounter {
      * {@link MinigameTuning#RENDER_LEAD_TICKS}.
      */
     public float projectedBobberPosition(int ticks) {
-        return Mth.clamp(this.bobberPosition + this.bobberVelocity * ticks, 0F, 1F - this.bobberSize);
+        return Math.clamp(this.bobberPosition + this.bobberVelocity * ticks, 0F, 1F - this.bobberSize);
     }
 
     public boolean isCaught() {

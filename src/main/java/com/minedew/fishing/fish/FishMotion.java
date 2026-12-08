@@ -120,7 +120,7 @@ public final class FishMotion {
         }
 
         this.velocity *= MinigameTuning.FISH_DAMPING;
-        this.velocity = Mth.clamp(this.velocity, -this.maxSpeed, this.maxSpeed);
+        this.velocity = Math.clamp(this.velocity, -this.maxSpeed, this.maxSpeed);
         this.position += this.velocity;
 
         if (this.position < MinigameTuning.FISH_MIN_POSITION) {
@@ -205,7 +205,7 @@ public final class FishMotion {
      * trailing it (see {@link MinigameTuning#RENDER_LEAD_TICKS}).
      */
     public float projectedPosition(int ticks) {
-        return Mth.clamp(this.position + this.velocity * ticks,
+        return Math.clamp(this.position + this.velocity * ticks,
             MinigameTuning.FISH_MIN_POSITION, MinigameTuning.FISH_MAX_POSITION);
     }
 }
