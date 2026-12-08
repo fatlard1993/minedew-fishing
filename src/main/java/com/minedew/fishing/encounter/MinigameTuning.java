@@ -1,6 +1,5 @@
 package com.minedew.fishing.encounter;
 
-import net.minecraft.util.Mth;
 
 /**
  * Every feel knob for the fishing encounter, in one place.
@@ -393,7 +392,7 @@ public final class MinigameTuning {
      * bobber is visibly under. See the hook-set note in the class doc.
      */
     public static int hookWindowTicks(int nibbleTicks) {
-        return Mth.clamp(nibbleTicks, HOOK_WINDOW_MIN_TICKS, HOOK_WINDOW_MAX_TICKS);
+        return Math.clamp(nibbleTicks, HOOK_WINDOW_MIN_TICKS, HOOK_WINDOW_MAX_TICKS);
     }
 
     public static float bobberSize(int difficulty) {
@@ -438,6 +437,6 @@ public final class MinigameTuning {
     }
 
     private static int clampDifficulty(int difficulty) {
-        return Mth.clamp(difficulty, 1, 4);
+        return Math.clamp(difficulty, 1, 4);
     }
 }

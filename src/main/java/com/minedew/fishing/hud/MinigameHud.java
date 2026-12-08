@@ -9,7 +9,6 @@ import justfatlard.pandorical.api.HudBuilder;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.protocol.ComponentUpdate;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -217,7 +216,7 @@ public final class MinigameHud {
 
         // The ring tightens as the chest fills; only pushed when it moves a whole pixel
         int radius = Math.round(CHEST_RING_MAX_RADIUS
-            - (CHEST_RING_MAX_RADIUS - CHEST_RING_MIN_RADIUS) * Mth.clamp(encounter.treasureProgress, 0F, 1F));
+            - (CHEST_RING_MAX_RADIUS - CHEST_RING_MIN_RADIUS) * Math.clamp(encounter.treasureProgress, 0F, 1F));
         if (!encounter.treasureSecured && radius != previous.chestRingRadius) {
             updates.add(new ComponentUpdateBuilder(COMPONENT_CHEST_RING)
                 .prop(ComponentType.PROP_RADIUS, String.valueOf(radius)).build());
@@ -245,7 +244,7 @@ public final class MinigameHud {
 
     /** Top-left Y of a centered marker sprite at this track position. */
     private static int markerY(float position, int spriteSize) {
-        float clamped = Mth.clamp(position, 0F, 1F);
+        float clamped = Math.clamp(position, 0F, 1F);
         return INNER_Y + Math.round((1F - clamped) * INNER_H) - spriteSize / 2;
     }
 
@@ -254,12 +253,12 @@ public final class MinigameHud {
     }
 
     private static int bobberTopY(float bottomPosition, float size) {
-        float top = Mth.clamp(bottomPosition + size, 0F, 1F);
+        float top = Math.clamp(bottomPosition + size, 0F, 1F);
         return INNER_Y + Math.round((1F - top) * INNER_H);
     }
 
     private static int fillPixelHeight(float progress) {
-        return Math.round(Mth.clamp(progress, 0F, 1F) * FILL_H);
+        return Math.round(Math.clamp(progress, 0F, 1F) * FILL_H);
     }
 
     /**
