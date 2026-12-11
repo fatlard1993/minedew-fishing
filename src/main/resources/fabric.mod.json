@@ -26,7 +26,8 @@
 		"pandorical": ">=15.17.0"
 	},
 	"suggests": {
-		"village-quests-justfatlard": "*"
+		"village-quests-justfatlard": "*",
+		"village-builder": "*"
 	},
 	"contact": {
 		"homepage": "https://github.com/fatlard1993/minedew-fishing",

@@ -76,6 +76,9 @@ public class MinedewFishing implements ModInitializer {
             com.minedew.fishing.integration.VillageQuestsLessons.register();
         }
 
+        // Checks for village-builder itself, and reaches it only by reflection.
+        com.minedew.fishing.integration.FishingPier.register();
+
         LOGGER.info("[minedew-fishing] Initialized - server-authoritative fishing minigame ready");
     }
 }
