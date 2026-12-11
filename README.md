@@ -121,6 +121,12 @@ The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (
 
 With Village Quests installed, a fisherman can teach the minigame as a seven-lesson craft. Bring a cod, a salmon, a pufferfish and a tropical fish, and each lesson hands back how that catch moves on the bar. Then two live fish in a bucket: one of fresh water's own, for the lesson on how the water decides which fish bites, and a herring or one of its kin, for the one on how families move alike. Last, a nautilus shell. Finishing it earns a fishing rod.
 
+## A Pier On The Shore
+
+With [village-builder](https://github.com/fatlard1993/village-builder) installed, a village by the water may build a fishing pier, one at most. Builders offer it only to a village with somewhere for it: a stretch of shore within about forty blocks of the village's middle where open water runs straight out at least seven blocks and is deep enough at the end to fish. A village with no shore is never set gathering for one.
+
+The pier runs out from the nearest such shore, a plank deck three wide in the village's own wood on log piles driven down to the bed, railed down both sides and open at the end to cast from, with a lantern on each end post. Near the end stand the fisherman's barrel, so the village gets a fisherman, and a chest of the fisherman's stores. The water it stands in stays water: nothing is filled in to build it.
+
 ## Other Things On The Line
 
 Another mod can put something on the line that vanilla's fishing table never would. [Cobble Jaws](https://github.com/fatlard1993/cobble-jaws) does: in the ocean, now and then, the bite is a shark. Whatever it is fights by the same rules as a fish, with its own movement on the bar and its size rolled the same way, and it is only named once it is landed. A small shark is cut into whitefish like a cod. A big one is not landed at all: it comes up out of the water alive and **Surfaced** in red is the only warning you get.

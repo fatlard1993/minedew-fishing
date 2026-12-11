@@ -35,8 +35,14 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
 **Initialization**
 - `MinedewFishing`: registers the `fish_landed` advancement trigger, the difficulty attachment, the
   config and mods-menu setting, `/fishing`, the server tick hook, the wild fish, the fillet
-  `overrideVanillaItem` reskins, the mod's asset bundle, and the Village Quests lessons when that
-  mod is loaded
+  `overrideVanillaItem` reskins, the mod's asset bundle, the Village Quests lessons when that
+  mod is loaded, and the fishing pier when Village Builder is
+- `integration/FishingPier`: the pier Village Builder builds, by reflection and proxies. Its site
+  finder scans loaded chunks within 40 blocks of the village's middle for the nearest shore with
+  open water running straight out (three wide, seven long, two deep at the end) and caches the
+  layout by origin; the provider draws it from the cache, so the two agree. The cache is emptied
+  when the server stops. Village Builder places a sited plan verbatim, with no ground levelled.
+  The `PierOnTheShore` gametest digs a pond and builds one; the tests load `../village-builder`'s jar
 
 **Difficulty setting**
 - `FishingDifficulty`: `EASIEST`/`EASY`/`NORMAL`/`HARD`, each a set of multipliers on bar height,

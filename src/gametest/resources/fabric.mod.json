@@ -3,13 +3,14 @@
 	"id": "minedew-fishing-gametest",
 	"version": "1.0.0",
 	"name": "Minedew Fishing game tests",
-	"description": "The pictures for the readme and the mod page, and every fish dressed.",
+	"description": "The pictures for the readme and the mod page, every fish dressed, and the pier a village builds on its shore.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"com.minedew.fishing.gametest.Showcase",
-			"com.minedew.fishing.gametest.Gallery"
+			"com.minedew.fishing.gametest.Gallery",
+			"com.minedew.fishing.gametest.PierOnTheShore"
 		]
 	},
 	"depends": {
