@@ -15,6 +15,7 @@
 	},
 	"depends": {
 		"minedew-fishing": "*",
-		"fabric-client-gametest-api-v1": "*"
+		"fabric-client-gametest-api-v1": "*",
+		"village-builder": "*"
 	}
 }
