@@ -4,6 +4,9 @@
 		"Runs on the server, so a vanilla client can fish."
 	],
 	"versions": {
+		"1.2.10": [
+			"Villages by the water with village-builder may build a fishing pier, one each, run out from the nearest shore on piles to the bed, with the fisherman's barrel and a chest of his stores."
+		],
 		"1.2.9": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
 		],
