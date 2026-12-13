@@ -1,0 +1,27 @@
+{
+  "parent": "minedew-fishing:angler/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:chorus_fruit"
+    },
+    "title": "Off the Edge",
+    "description": "Land a fish from the void: Pale Void Eel, Chorusfin, Shulker Shellback, Ender Gazer or Purpur Koi. Cast off an End island with nothing below, further out for the rarer ones",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "void_fish": {
+      "trigger": "minedew-fishing:fish_landed",
+      "conditions": {
+        "fish": [
+          "minedew-fishing:pale_void_eel",
+          "minedew-fishing:chorusfin",
+          "minedew-fishing:shulker_shellback",
+          "minedew-fishing:ender_gazer",
+          "minedew-fishing:purpur_koi"
+        ]
+      }
+    }
+  }
+}

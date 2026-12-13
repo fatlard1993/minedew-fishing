@@ -110,7 +110,7 @@ The new looks are drawn by Pandorical; a client without it sees the vanilla fish
 
 ## Angler's Log
 
-A tab of advancements for catching them all. One for each family, naming its fish and where to look for them, one each for the pike, the sturgeon, the eel and the blobfish, and two challenges: **Every Fish in the Sea**, for landing one of each of the thirty-three, and **Reef Survey**, for all twenty-two of the reef's named tropical fish.
+A tab of advancements for catching them all. One for each family, naming its fish and where to look for them, one each for the pike, the sturgeon, the eel and the blobfish, **Off the Edge** for landing anything from the End's void, and two challenges: **Every Fish in the Sea**, for landing one of each of the thirty-three, and **Reef Survey**, for all twenty-two of the reef's named tropical fish.
 
 ## Getting Better, And Getting Paid
 
