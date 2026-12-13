@@ -102,7 +102,17 @@ public enum FishMovementPattern {
     /** Sits like a rock and strikes like a trap: the longest holds and the heaviest strike. */
     LURK(0.50F, 0F, 0F, 24, 44, 0.045F, 0.60F, 0.000F, 0.00F, 0.00F, 0.02F, 0.40F),
     /** A lump that sags: unhurried, a little low, never really trying. */
-    SLUMP(0.50F, 0F, 0F, 24, 44, 0.026F, 0.30F, 0.000F, 0.00F, 0.00F, 0.04F, 0.45F);
+    SLUMP(0.50F, 0F, 0F, 24, 44, 0.026F, 0.30F, 0.000F, 0.00F, 0.00F, 0.04F, 0.45F),
+    /**
+     * The void's own: about every other move it does not swim at all, it blinks, and is simply
+     * somewhere else on the track. {@link FishMotion#blinked()} says so, so the fight can be heard
+     * doing it.
+     *
+     * <p>A jump cannot be tracked, only answered, so the holds are longer than any other pattern's
+     * to pay for it: at the usual 26-46 a medium fish landed 33% for a good player, and it took
+     * 29-49 to bring it back to cod's band (53%) with blinks still half the moves.
+     */
+    BLINK(0.50F, 0F, 0F, 29, 49, 0.032F, 0.28F, 0.001F, 0.00F, 0.55F, 0.00F, 0.45F);
 
     /** Track position the sine sweep is centered on. */
     public final float sineCenter;

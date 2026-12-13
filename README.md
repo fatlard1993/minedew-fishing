@@ -38,7 +38,7 @@ That is the whole gamble: every moment you spend on the chest is a moment the ca
 
 ## What's On The Line
 
-Thirty-three fish, and junk. Which one bit is two questions.
+Thirty-three fish, and junk, and five more off the edge of the End. Which one bit is two questions.
 
 Vanilla answers the first, the way it always has: the mod rolls Minecraft's own fishing loot table at the moment of the bite, so cod, salmon, pufferfish, tropical fish or junk come up at vanilla's odds, and Luck of the Sea, open-water treasure, biome-specific junk and any datapack edits all apply normally. That roll decides what lands on your plate: a cod roll is a lean fish and cuts into whitefish, a salmon roll an oily one.
 
@@ -68,6 +68,20 @@ Each fish has a **fixed movement signature**, and the overlay tells you nothing 
 The size used to show as difficulty stars, and they had to go for the same reason: a grade handed down before the first click is a verdict, and one-star fights got abandoned instead of finished. A big one announces itself by thrashing anyway, which is a tell you earn rather than one you are given.
 
 Difficulty comes from **size**, not species. Every fish comes in Small, Medium, Large and Trophy, and the bigger classes get a smaller bar, a longer fight, and a thrash that announces itself no matter what is on the line. Rain, deep water and night all push toward the bigger classes. A bigger fish also pays out more.
+
+### Off The Edge
+
+In the End, cast off the edge of an island. With nothing under the bobber all the way down, it stops six blocks below where you cast from and rides there on the void as it would on water: bobbing, ringed with portal light, and humming faintly. Bites come as they do on water, with something drawing a purple wake across the dark toward the line, and what comes up is the void's own. A bobber over anything at all, an island further down or a single block, falls to it as usual, and nowhere but the End does a line hang. It hangs only for a player who can see the fight; anyone else's line falls into the void, as it always has.
+
+| Fish | Where | On the bar |
+|---|---|---|
+| Pale Void Eel | anywhere off the edge | flows like any eel, and strikes out of a stillness |
+| Chorusfin | anywhere off the edge | cruises, and now and then is simply somewhere else |
+| Shulker Shellback | the outer islands, a thousand blocks or more out from the middle | sits shut like a rock, snaps open, and floats up for a while |
+| Ender Gazer | the outer islands | blinks: about every other move it does not swim at all, it is somewhere else on the bar, and you hear it go |
+| Purpur Koi | beside an End City | a koi in the city's colours, cruising and darting |
+
+The void is bottomless, so it pushes toward the bigger sizes the way deep water does, and the outer islands push again: further out is rarer and bigger. About one bite in seven is not a fish but what drifts off the islands: chorus fruit, popped chorus fruit, now and then an ender pearl, and very rarely a shulker shell. Those are vanilla's own proportions of fish, junk and treasure, Luck of the Sea included. A void fish is cut and cooked like any other: the eel and the gazer into oily fish, the rest into whitefish.
 
 ### Shown Off
 

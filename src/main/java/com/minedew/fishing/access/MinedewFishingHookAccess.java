@@ -13,4 +13,14 @@ package com.minedew.fishing.access;
 public interface MinedewFishingHookAccess {
     /** The hook's luck bonus, set from the rod's Luck of the Sea level when it was cast. */
     int minedew$luck();
+
+    /**
+     * The height of the surface a line hung over the End's void rides on, or NaN for a line that is
+     * not hanging there (see {@link com.minedew.fishing.fish.TheVoid}).
+     */
+    double minedew$voidSurface();
+
+    default boolean minedew$overTheVoid() {
+        return !Double.isNaN(minedew$voidSurface());
+    }
 }

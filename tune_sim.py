@@ -46,6 +46,7 @@ RUN             = P(0.50,0,0,26,44,0.034,0.28,0.001,0.00,0.00, 0.00,0.60)
 SERPENTINE      = P(0.50,0,0,26,46,0.022,0.10,0.001,0.00,0.00, 0.00,0.90)
 LURK            = P(0.50,0,0,24,44,0.045,0.60,0.000,0.00,0.00, 0.02,0.40)
 SLUMP           = P(0.50,0,0,24,44,0.026,0.30,0.000,0.00,0.00, 0.04,0.45)
+BLINK           = P(0.50,0,0,29,49,0.032,0.28,0.001,0.00,0.55, 0.00,0.45)
 
 SPECIES = {  # name: (baseSpeed, baseAggr, primary, accent, accentPeriod, accentDur, junk)
     "cod":      (1.00,0.90,MODERATE_DART,None,0,0,False),
@@ -72,6 +73,8 @@ FAMILIES = {  # name: (baseSpeed, baseAggr, primary)
     "puffers":        (0.98,0.90,SLOW_FLOATER),
     "sculpins":       (0.98,0.90,SLUMP),
     "reef":           (1.02,1.00,FAST_ERRATIC),
+    "shellbacks":     (0.99,0.92,LURK),
+    "gazers":         (1.00,0.92,BLINK),
 }
 FISH = {  # name: (family, accent, accentPeriod, accentDuration, strength)
     "cod": ("groundfish", None, 0, 0, 1.00),
@@ -107,6 +110,12 @@ FISH = {  # name: (family, accent, accentPeriod, accentDuration, strength)
     "sunfish": ("sunfishes", FAST_ERRATIC, 220, 30, 0.95),
     "blue_discus": ("cichlids", SLOW_FLOATER, 220, 30, 0.95),
     "lionfish": ("scorpionfishes", SLOW_FLOATER, 160, 45, 1.10),
+    # The End's void (mirrors fish/VoidFish)
+    "pale_void_eel": ("eels", AMBUSH, 160, 30, 0.95),
+    "chorusfin": ("carps", LEAP, 160, 45, 1.00),
+    "shulker_shellback": ("shellbacks", SLOW_FLOATER, 180, 50, 1.05),
+    "ender_gazer": ("gazers", STALK, 200, 40, 1.05),
+    "purpur_koi": ("carps", FAST_DART, 180, 40, 1.10),
 }
 for _name, (_family, _acc, _ap, _ad, _strength) in FISH.items():
     _bs, _ba, _prim = FAMILIES[_family]

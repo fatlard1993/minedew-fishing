@@ -50,6 +50,7 @@ public final class FishMotion {
     private float target;
     private int tick;
     private int retargetIn;
+    private boolean blinked;
 
     public FishMotion(HookedCatch hooked, RandomSource random, com.minedew.fishing.FishingDifficulty ease) {
         Quarry species = hooked.species();
@@ -83,6 +84,7 @@ public final class FishMotion {
     /** Advance one server tick. */
     public void step() {
         this.tick++;
+        this.blinked = false;
         updateActivePattern();
         FishMovementPattern pattern = this.active;
 
@@ -98,6 +100,7 @@ public final class FishMotion {
                 // It didn't swim there, it's just there now
                 this.position = this.target;
                 this.velocity = (this.random.nextFloat() - 0.5F) * 0.01F;
+                this.blinked = pattern == FishMovementPattern.BLINK;
             } else if (pattern.burst > 0F) {
                 this.velocity += (this.target - this.position) * pattern.burst * this.pullScale;
             }
@@ -192,6 +195,15 @@ public final class FishMotion {
 
     public float velocity() {
         return this.velocity;
+    }
+
+    /**
+     * True on the tick a {@link FishMovementPattern#BLINK} fish jumped instead of swimming. A leap
+     * also arrives without crossing the water between, but that is a fish in the air, not one
+     * blinking out of it, and stays silent.
+     */
+    public boolean blinked() {
+        return this.blinked;
     }
 
     /** True while the size class's thrash has the wheel; only used for HUD flavour. */

@@ -26,7 +26,10 @@ public enum FishFamily {
     SCORPIONFISHES("Scorpionfishes", 0.99F, 0.92F, FishMovementPattern.LURK),
     PUFFERS("Puffers", 0.98F, 0.90F, FishMovementPattern.SLOW_FLOATER),
     SCULPINS("Sculpins", 0.98F, 0.90F, FishMovementPattern.SLUMP),
-    REEF("Reef Fish", 1.02F, 1.00F, FishMovementPattern.FAST_ERRATIC);
+    REEF("Reef Fish", 1.02F, 1.00F, FishMovementPattern.FAST_ERRATIC),
+    // The End's (see VoidFish): kin to nothing in the water
+    SHELLBACKS("Shellbacks", 0.99F, 0.92F, FishMovementPattern.LURK),
+    GAZERS("Gazers", 1.00F, 0.92F, FishMovementPattern.BLINK);
 
     private final String displayName;
     private final float baseSpeed;

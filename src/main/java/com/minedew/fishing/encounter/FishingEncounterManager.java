@@ -256,6 +256,15 @@ public final class FishingEncounterManager {
         } else if (encounter.justLeftBobber) {
             playSound(encounter.player, SoundEvents.FISH_SWIM, 0.55F, 0.9F);
         }
+        // An ender gazer blinking: heard, and seen at the line, since the bar can only show it moved
+        if (encounter.fish.blinked()) {
+            playSound(encounter.player, SoundEvents.ENDERMAN_TELEPORT, 0.35F, 1.5F);
+            FishingHook hook = resolveHook(encounter);
+            if (hook != null) {
+                ((ServerLevel) hook.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,
+                    hook.getX(), hook.getY() + 0.3, hook.getZ(), 16, 0.3, 0.3, 0.3, 0.6);
+            }
+        }
         if (encounter.justRevealedTreasure) {
             playSound(encounter.player, SoundEvents.NOTE_BLOCK_CHIME.value(), 0.5F, 1.4F);
         }

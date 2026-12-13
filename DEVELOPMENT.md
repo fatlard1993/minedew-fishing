@@ -95,6 +95,16 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
   `pandorical/entity_models/fish/`, from `generate_fish_textures.py`) and draw scale, or a
   tropical-fish variant
 - `ReefFish`: one tropical fish off the reef, by its own variant, named as vanilla names them
+- `TheVoid`: fishing off the edge of the End. The hang rule (`HANG_DROP` under the cast, the End
+  only, nothing in the column to the bottom of the world, an unloaded column counted as not empty)
+  and what the void is like at a bite: distance from 0,0 (`outer()` from `OUTER_ISLANDS`, 1000)
+  and `nearCity`, read off the End City structure references in loaded chunks within
+  `CITY_REACH_CHUNKS`, never loading one
+- `VoidFish`: the void's five fish and its own table. Vanilla's is never rolled off the edge (it
+  would hand up cod), so `roll` keeps vanilla's 85/10/5 fish/junk/treasure split and its luck
+  qualities, with chorus fruit, popped chorus, ender pearls and the rare shulker shell as the side
+  table. Each borrows a vanilla body and pays that body's fillet. The size roll gets one shift for
+  the void and another among the outer islands (`sizeShifts`); species stays character only
 - `WildFish`: the identity of fish swimming in the world, as a persistent attachment rolled on first
   load from the same table, carried through buckets by `AbstractFishMixin`; also the freshwater
   spawns that give rivers, swamps and ponds fish to dress
@@ -122,7 +132,13 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
   uses to gate its catch roll), not a bobber-physics heuristic; hands that countdown to the encounter
   as the hook-set window, holds it up for the duration of a fight so the line stays taut and vanilla
   cannot start a second bite underneath one, and starts and aborts encounters with the hook's
-  lifecycle
+  lifecycle. It also hangs a line over the End's void by answering the hook's own two water
+  questions in `tick` (`Level.getFluidState` and `FluidState.getHeight`, wrapped) with water below
+  the void's surface, so vanilla's bobbing, bite timer and bite run untouched. Nothing outside the
+  hook sees that water. A watching client never learns the line is on anything and keeps applying
+  gravity between position updates, so a hung hook sends its motion each tick plus that gravity.
+  And the void's look and sound: portal light round the bobber, a reverse-portal wake along
+  vanilla's own approach path, a low beacon hum, a portal burst on the bite
 - `FishingRodItemMixin`: observes the rod use as minigame input, then cancels it so vanilla's
   `retrieve()` cannot end the cast with an immediate real catch
 - `AbstractFishMixin`: carries a wild fish's identity through a bucket and back
@@ -223,6 +239,25 @@ Every other fish swims its family's pattern (`FishFamily`) with an accent of its
 | Puffers | `SLOW_FLOATER` | Pufferfish |
 | Sculpins | `SLUMP` | Blobfish |
 | Reef Fish | `FAST_ERRATIC` | the reef's tropical fish |
+| Shellbacks | `LURK` | Shulker Shellback (the void) |
+| Gazers | `BLINK` | Ender Gazer (the void) |
+
+The void's other three swim with kin: the Pale Void Eel with the eels, the Chorusfin and the
+Purpur Koi with the carps. `BLINK` is the one new pattern: about half its moves are a jump rather
+than a swim (`teleportChance` 0.55), which a player can only answer, never track, so its holds
+are longer than any other pattern's (29-49 ticks) to keep a medium fish in cod's band. A blink
+is heard (an enderman's teleport) and seen at the line (`FishMotion.blinked`).
+
+| Void fish | Good | Sloppy | Parked |
+|---|---|---|---|
+| Pale Void Eel | 62% | 7% | 0% |
+| Chorusfin | 62% | 6% | 0% |
+| Shulker Shellback | 56% | 6% | 1% |
+| Ender Gazer | 55% | 6% | 3% |
+| Purpur Koi | 52% | 3% | 0% |
+
+Medium for good and sloppy, small for the parked bar, from `tune_sim.py`. The rarer the fish the
+lower in the band, and the void's size shifts do the rest of "harder further out".
 
 Each family pattern was tuned alone in `tune_sim.py` until a medium fish landed for a good player
 about as often as a medium cod or pufferfish, and each fish's accent timing and strength searched
@@ -382,6 +417,12 @@ xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest
 ```
 
 - `Showcase`: the fight, as the README's picture
+- `VoidFishing`: a line let go over the void in the End hangs `HANG_DROP` under its cast and stays
+  there; one over a floor in the End falls to it; one over a shaft dug to the bottom of the
+  overworld falls on; a bite off the edge is only the void's fish or side table; and the rarer
+  fish keep to the gap, the outer islands and a city, including a planted End City reference
+  being read as near. Full level only; every check reports, so faults planted together show
+  separately
 - `Gallery`: fails if a fish in `Fish`, or one of vanilla's named tropical fish, is missing from the
   Angler's Log challenges; checks a cod let loose in a pond becomes a pond fish, wears its skin and
   keeps it through a bucket; and photographs every fish dressed (`gallery.png`) and a landed one on

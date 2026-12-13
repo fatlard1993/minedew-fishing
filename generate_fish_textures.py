@@ -275,6 +275,21 @@ SKINS = [
     Skin("blobfish", "pufferfish", "#d89a9a", "#e8b2b0", "#f2cccc", "#d08a8a", eye="#3a2a2a"),
     Skin("stonefish", "pufferfish", "#5a4a3a", "#7a6448", "#9a8a6a", "#a0603a", eye="#c8a03a",
          marks=[("blotch", "#3e3226", 0.35), ("spots", "#b87a4a", 0.15, 1.0)]),
+
+    # The End's void (VoidFish), in its own colours: end stone, chorus, purpur, the eye of an ender
+    Skin("pale_void_eel", "salmon", "#bdb6cc", "#e2deea", "#f6f4f8", "#a898c0", eye="#6a2e96",
+         marks=[("spots", "#cfc4e0", 0.1, 0.6)],
+         # Stretched as the eel is, and thinner still
+         transforms=stretch("salmon", body_front=((0.6, 0.6, 1.5), (0, 0, 0)),
+                            body_back=((0.6, 0.6, 1.5), (0, 0, 4)), head=((0.7, 0.7, 1), (0, 0, 0)))),
+    Skin("chorusfin", "cod", "#563a5c", "#87638b", "#d6c4d8", "#d2a8da", eye="#1e1222",
+         marks=[("spots", "#d8bce0", 0.18, 0.7)]),
+    Skin("shulker_shellback", "pufferfish", "#7a4f7a", "#9a6a9a", "#d8c890", "#5e3e5e", eye="#2a1c2a",
+         marks=[("scales", "", -16)]),
+    Skin("ender_gazer", "salmon", "#120d16", "#1d1724", "#2c2434", "#0c0a10", eye="#58e0b4",
+         marks=[("spots", "#b44ce0", 0.06, 1.0)]),
+    Skin("purpur_koi", "cod", "#a476a4", "#ebe4c8", "#f4f0dc", "#f4f1e4", eye="#2a1c2a",
+         marks=[("blotch", "#9a689a", 0.35)]),
 ]
 
 

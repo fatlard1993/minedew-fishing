@@ -112,8 +112,15 @@ public enum FishSize {
      *               fish, so a bad run drifts toward fights that can be won
      */
     public static FishSize roll(RandomSource random, boolean raining, boolean deepWater, boolean night, int misses) {
+        return roll(random, (raining ? 1 : 0) + (deepWater ? 1 : 0) + (night ? 1 : 0), misses);
+    }
+
+    /**
+     * Roll a size with this many pushes toward the bigger classes, each worth what rain, deep water
+     * or night is worth. The void counts its own (see {@link VoidFish}).
+     */
+    public static FishSize roll(RandomSource random, int shifts, int misses) {
         int[] weights = BASE_WEIGHTS.clone();
-        int shifts = (raining ? 1 : 0) + (deepWater ? 1 : 0) + (night ? 1 : 0);
         if (shifts > 0) {
             weights[2] += BIG_WATER_BONUS * shifts;
             weights[3] += TROPHY_BONUS * shifts;

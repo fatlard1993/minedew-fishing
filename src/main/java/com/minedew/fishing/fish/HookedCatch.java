@@ -55,6 +55,7 @@ public record HookedCatch(Quarry species, FishSize size, List<ItemStack> loot) {
      * {@link Fish}).
      */
     public static HookedCatch roll(ServerLevel level, ServerPlayer player, FishingHook hook, ItemStack rod) {
+        if (((MinedewFishingHookAccess) hook).minedew$overTheVoid()) return rollVoid(level, player, hook);
         RandomSource random = level.getRandom();
         Waters waters = Waters.at(level, hook.blockPosition());
         Quarry species = MinedewFishingApi.bite(level, player, hook);
@@ -74,6 +75,31 @@ public record HookedCatch(Quarry species, FishSize size, List<ItemStack> loot) {
             ? FishSize.SMALL
             : FishSize.roll(random, level.isRaining(), deepWater, waters.night(), misses);
 
+        return new HookedCatch(species, size, loot);
+    }
+
+    /**
+     * A bite on a line hung over the End's void: the void's own table rather than vanilla's, which
+     * would hand up cod (see {@link VoidFish}). Another mod's biter is still asked first, as on every
+     * bite.
+     */
+    public static HookedCatch rollVoid(ServerLevel level, ServerPlayer player, FishingHook hook) {
+        RandomSource random = level.getRandom();
+        TheVoid where = TheVoid.at(level, hook.blockPosition());
+        Quarry species = MinedewFishingApi.bite(level, player, hook);
+        List<ItemStack> loot;
+        if (species != null) {
+            loot = species.getBonusItem() == null ? List.of() : List.of(new ItemStack(species.getBonusItem()));
+        } else {
+            float luck = ((MinedewFishingHookAccess) hook).minedew$luck() + player.getLuck();
+            VoidFish.Bite bite = VoidFish.roll(where, luck, random);
+            species = bite.quarry();
+            loot = bite.loot();
+        }
+        int misses = com.minedew.fishing.encounter.FishingStreaks.get(level.getServer()).misses(player.getUUID());
+        FishSize size = species.isJunk()
+            ? FishSize.SMALL
+            : FishSize.roll(random, VoidFish.sizeShifts(where), misses);
         return new HookedCatch(species, size, loot);
     }
 
