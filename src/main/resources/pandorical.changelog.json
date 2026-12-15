@@ -1,8 +1,9 @@
 {
 	"overview": [
-		"The moment a fish bites becomes a minigame: set the hook, then fight the fish on a bar to fill the catch meter.",
-		"Runs on the server, so a vanilla client can fish."
+		"The moment a fish bites becomes a fight on a bar: set the hook, then keep the fish in your bobber until the meter fills.",
+		"Thirty-three fish, and which one bites depends on where, when and how deep you cast."
 	],
+	"group": "Food and farming",
 	"versions": {
 		"1.2.11": [
 			"A line cast off the edge of an End island hangs in the void below and bites, with five End fish to fight on the bar, rarer further out and one only near an End City.",
