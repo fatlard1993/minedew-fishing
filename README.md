@@ -158,6 +158,10 @@ The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (
 - `/fishing difficulty player <players> <level>` - ops: sets it for those players, over the server's. It stays with the player across restarts and deaths
 - `/fishing difficulty player <players> server` - ops: hands those players back to the server's
 
+### Mods that do the same job
+
+Tide changes fishing and adds fish too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+
 ### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).

@@ -25,6 +25,9 @@
 		"java": ">=25",
 		"pandorical": ">=15.17.0"
 	},
+	"conflicts": {
+		"tide": "*"
+	},
 	"suggests": {
 		"village-quests-justfatlard": "*",
 		"village-builder": "*"
