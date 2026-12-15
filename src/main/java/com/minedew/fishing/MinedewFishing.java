@@ -50,6 +50,7 @@ public class MinedewFishing implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/fishing", "Says how hard fishing is here, and for you");
         FishingDifficulty.init();
         FishingConfig.load();
         FishingConfig.menu();
