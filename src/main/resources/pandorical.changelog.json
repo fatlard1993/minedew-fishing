@@ -5,6 +5,10 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.2.12": [
+			"Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why.",
+			"Its commands say what they are for, on its page in the mod menu."
+		],
 		"1.2.11": [
 			"A line cast off the edge of an End island hangs in the void below and bites, with five End fish to fight on the bar, rarer further out and one only near an End City.",
 			"The angler's log gains Off the Edge, for landing a fish from the End's void."
