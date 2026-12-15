@@ -18,9 +18,6 @@
 		"1.2.8": [
 			"The demo's guide is Old Angler as a villager, where npcd is installed."
 		],
-		"1.2.6": [
-			"Needs Pandorical 15.17 or newer, the first that can dress a fish in its own skin, so an older one is refused at startup instead of failing at the first fish."
-		],
 		"1.2.5": [
 			"A bite on a client that cannot show the minigame no longer rolls a catch nobody fights for.",
 			"A catch still flying in when the world closes is handed over first, and nothing from one world's fishing is carried into the next."
