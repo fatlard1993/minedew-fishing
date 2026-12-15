@@ -63,7 +63,7 @@ Within those, the conditions narrow it further:
 
 A tropical fish is one of vanilla's own: one of its twenty-two named fish (Clownfish, Queen Angelfish, Moorish Idol...), or else named for its pattern and colours, "Lime-Gray Snooper". Vanilla has always had those names, and only ever showed them on a bucket.
 
-Each fish has a **fixed movement signature**, and the overlay tells you nothing for the whole fight - not the name, not the size. Fish move the way their family does - basses leap, carp cruise, pike and catfish sit still and strike, herrings flinch like one fish of a school, eels never stop flowing - and each has its own accent on top: a walleye hangs in the water now and then, a smallmouth bass makes a hard run. Learning to read them is the actual skill the mod is about. The name is the reward at the end. Every fish was tuned so that it fights as hard as cod and pufferfish do: the difference between them is character, not difficulty.
+Each fish has a **fixed movement signature**, and the overlay tells you nothing for the whole fight, not the name, not the size. Fish move the way their family does (basses leap, carp cruise, pike and catfish sit still and strike, herrings flinch like one fish of a school, eels never stop flowing), and each has its own accent on top: a walleye hangs in the water now and then, a smallmouth bass makes a hard run. Learning to read them is the actual skill the mod is about. The name is the reward at the end. Every fish was tuned so that it fights as hard as cod and pufferfish do: the difference between them is character, not difficulty.
 
 Difficulty comes from **size**, not species. Every fish comes in Small, Medium, Large and Trophy, and the bigger classes get a smaller bar, a longer fight, and a thrash that announces itself no matter what is on the line. Rain, deep water and night all push toward the bigger classes. A bigger fish also pays out more.
 
@@ -85,7 +85,7 @@ The void is bottomless, so it pushes toward the bigger sizes the way deep water 
 
 ### Shown Off
 
-A landed fish does not go straight in the bag. It comes in on the line and is held up in front of you for a moment, side-on and dangling, so you can see what you caught - a trophy pufferfish puffs up while it is there - and then it is yours.
+A landed fish does not go straight in the bag. It comes in on the line and is held up in front of you for a moment, side-on and dangling, so you can see what you caught (a trophy pufferfish puffs up while it is there), and then it is yours.
 
 ### Fillets
 
@@ -153,10 +153,10 @@ Minedew Fishing is server-authoritative and entirely server-side. The whole stat
 
 The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (`easiest`, `easy`, `normal` or `hard`; default `normal`). Ops can also change it on the Minedew Fishing page of Pandorical's mods menu, which writes it back to the file. An op can set one player's over it:
 
-- `/fishing difficulty` - anyone: says the server's difficulty, and yours if an op set one for you. Ops also see every online player who has their own
-- `/fishing difficulty server <level>` - ops: sets the server's difficulty
-- `/fishing difficulty player <players> <level>` - ops: sets it for those players, over the server's. It stays with the player across restarts and deaths
-- `/fishing difficulty player <players> server` - ops: hands those players back to the server's
+- `/fishing difficulty` (anyone): says the server's difficulty, and yours if an op set one for you. Ops also see every online player who has their own
+- `/fishing difficulty server <level>` (ops): sets the server's difficulty
+- `/fishing difficulty player <players> <level>` (ops): sets it for those players, over the server's. It stays with the player across restarts and deaths
+- `/fishing difficulty player <players> server` (ops): hands those players back to the server's
 
 ### Mods that do the same job
 
