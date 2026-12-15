@@ -5,7 +5,7 @@
       "id": "minecraft:salmon"
     },
     "title": "The Big One",
-    "description": "Land a large fish - it fights back, and the rod is only half of it",
+    "description": "Land a large fish: it fights back, and the rod is only half of it",
     "show_toast": true,
     "announce_to_chat": true
   },
