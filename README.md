@@ -120,9 +120,11 @@ A tab of advancements for catching them all. One for each family, naming its fis
 
 ## Fishing Difficulty
 
-On top of the size of the fish there are four difficulties: **Easiest**, **Easy**, **Normal** (the default) and **Hard**. The easier ones give a taller bar, a slower, calmer fish and a meter that drains slower; Hard gives a shorter bar and a quicker, jumpier fish, and leaves the meter as it is. Easiest is easy enough that a bar left parked mid-track lands some of the smaller fish, which for someone just learning is the point. An op can set one player's over the server's. A player's difficulty is fixed when the fish bites, so a change applies from the next one.
+On top of the size of the fish there are four difficulties: **Easiest**, **Easy**, **Normal** (the default) and **Hard**. The easier ones give a taller bar, a slower, calmer fish and a meter that drains slower; Hard gives a shorter bar and a quicker, jumpier fish, and leaves the meter as it is. Easiest is easy enough that a bar left parked mid-track lands some of the smaller fish, which for someone just learning is the point. A player's difficulty is fixed when the fish bites, so a change applies from the next one.
 
-`/fishing difficulty` says the server's difficulty, and yours if an op set one for you.
+**Making it easier for yourself.** The server's difficulty is the hardest you are made to fish, and you can make it easier, for you alone, with **Your fishing difficulty** on Minedew Fishing's page of Pandorical's mods menu (or `/pandorical settings minedew-fishing my_difficulty easy`, `easiest`, `normal`, or `server` to go back). No op needed. It only ever eases the fight: a pick at or above the server's changes nothing, and the fish and the pay are the same at every level. An op can also set one player's difficulty, which takes the server's place as that player's ceiling.
+
+`/fishing difficulty` says the server's difficulty, yours if an op set one for you, and your own pick.
 
 ## The Fisherman Will Teach You
 
@@ -151,9 +153,9 @@ Minedew Fishing is server-authoritative and entirely server-side. The whole stat
 
 ### Fishing difficulty
 
-The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (`easiest`, `easy`, `normal` or `hard`; default `normal`). Ops can also change it on the Minedew Fishing page of Pandorical's mods menu, which writes it back to the file. An op can set one player's over it:
+The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (`easiest`, `easy`, `normal` or `hard`; default `normal`). Ops can also change it on the Minedew Fishing page of Pandorical's mods menu, which writes it back to the file. It is the hardest anyone fishes: each player can pick an easier one for themselves on the same page, never a harder one. Harder is not on offer because nothing rides on it, so a family server set to Easiest stays Easiest for everyone. An op can set one player's over the server's, which becomes that player's ceiling in its place:
 
-- `/fishing difficulty` (anyone): says the server's difficulty, and yours if an op set one for you. Ops also see every online player who has their own
+- `/fishing difficulty` (anyone): says the server's difficulty, yours if an op set one for you, and your own easier pick. Ops also see every online player an op set one for
 - `/fishing difficulty server <level>` (ops): sets the server's difficulty
 - `/fishing difficulty player <players> <level>` (ops): sets it for those players, over the server's. It stays with the player across restarts and deaths
 - `/fishing difficulty player <players> server` (ops): hands those players back to the server's

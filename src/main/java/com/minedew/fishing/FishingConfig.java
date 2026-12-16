@@ -90,13 +90,33 @@ public final class FishingConfig {
         }
     }
 
-    /** The difficulty in the mod menu, for ops. */
+    /** The pick that leaves a player at the server's level, or an op's for them. */
+    public static final String OWN_NONE = "server";
+
+    /**
+     * The difficulty in the mod menu: the server's, for ops, and each player's own easier one, for
+     * everybody. {@code /pandorical settings minedew-fishing my_difficulty easy} reaches the same.
+     */
     public static void menu() {
         Map<String, String> levels = new LinkedHashMap<>();
         for (FishingDifficulty level : FishingDifficulty.values()) levels.put(level.getSerializedName(), level.label);
         PandoricalApi.settings().serverGroup(MinedewFishing.MOD_ID, "Minedew Fishing")
             .choice("difficulty", "Fishing difficulty", levels, "normal")
-            .describe("For everyone an op has not set one for, with /fishing difficulty")
+            .describe("The hardest anyone fishes, unless an op sets one player's with /fishing difficulty. Players can make it easier for themselves")
             .backedBy(player -> difficulty().getSerializedName(), (player, v) -> setDifficulty(FishingDifficulty.named(v)));
+
+        // Hard is left off: a pick only ever eases the fight, and nothing is harder than Hard.
+        Map<String, String> own = new LinkedHashMap<>();
+        own.put(OWN_NONE, "The server's");
+        for (FishingDifficulty level : FishingDifficulty.values()) {
+            if (level != FishingDifficulty.HARD) own.put(level.getSerializedName(), level.label);
+        }
+        PandoricalApi.settings().group(MinedewFishing.MOD_ID, "Minedew Fishing")
+            .choice("my_difficulty", "Your fishing difficulty", own, OWN_NONE)
+            .describe("Easier for you alone: a taller bar, a calmer fish. Never harder than this server's, and the fish and the pay are the same")
+            .backedBy(player -> {
+                FishingDifficulty mine = FishingDifficulty.own(player);
+                return mine == null ? OWN_NONE : mine.getSerializedName();
+            }, (player, v) -> FishingDifficulty.chooseOwn(player, FishingDifficulty.named(v)));
     }
 }

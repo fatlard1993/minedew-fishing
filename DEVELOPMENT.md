@@ -46,11 +46,14 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
 
 **Difficulty setting**
 - `FishingDifficulty`: `EASIEST`/`EASY`/`NORMAL`/`HARD`, each a set of multipliers on bar height,
-  meter drain, fish speed and pattern jitter, layered over the size tier. The per-player choice is a
-  persistent attachment (copied on death); absent means the server's
+  meter drain, fish speed and pattern jitter, layered over the size tier. Two persistent
+  attachments (copied on death): an op's level for one player (`CHOSEN`), which takes the server's
+  place as that player's ceiling, and the player's own pick (`OWN`), which counts only when it is
+  easier than the ceiling. `of(player)` is the result, read once when the fish bites
 - `FishingConfig`: `config/minedew-fishing.properties` (`difficulty`, default `normal`) and the
   ops-only Pandorical `serverGroup` choice backed by it. A change from the menu or the command is
-  written back to the file, replacing the key's line in place
+  written back to the file, replacing the key's line in place. Also the per-player `my_difficulty`
+  choice on the same page, backed by `OWN`. It offers no Hard, since a pick never makes it harder
 - `FishingCommands`: `/fishing difficulty` (anyone, reports), `... server <level>` and
   `... player <players> <level|server>` (both `LEVEL_GAMEMASTERS`)
 
@@ -423,6 +426,9 @@ xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest
   fish keep to the gap, the outer islands and a city, including a planted End City reference
   being read as near. Full level only; every check reports, so faults planted together show
   separately
+- `OwnDifficulty`: a player picks an easier difficulty for themselves through the settings
+  command, as the player, and the next fish is fought at it. A pick harder than the server's, or
+  than an op's level for them, changes nothing. Full level only
 - `Gallery`: fails if a fish in `Fish`, or one of vanilla's named tropical fish, is missing from the
   Angler's Log challenges; checks a cod let loose in a pond becomes a pond fish, wears its skin and
   keeps it through a bucket; and photographs every fish dressed (`gallery.png`) and a landed one on

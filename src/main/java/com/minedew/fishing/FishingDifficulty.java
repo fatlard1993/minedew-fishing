@@ -11,7 +11,16 @@ import net.minecraft.util.StringRepresentable;
 
 /**
  * How hard the fight is, on top of how big the fish is: the server's choice, or an op's for one
- * player, so a child learning the game and a player who finds it too easy can share a river.
+ * player, so a child learning the game and a player who finds it too easy can share a river. And
+ * any player can make it easier for themselves, never harder than that.
+ *
+ * <p>Why a ceiling and not a free choice. The server's level (or an op's for one player) is the
+ * hardest anyone is made to fish; below it each player picks their own, so somebody who finds the
+ * fight too hard, a slow hand on a controller say, does not have to find an op. Harder is not on
+ * offer because nothing rides on it: the fish and the pay are the same at every level, so a harder
+ * pick would only be a way to make the game worse for yourself by accident, and keeping the op's
+ * level as a ceiling means an op who sets Easiest for a family server knows nobody's fight is
+ * harder than that.
  *
  * <p>Read {@link com.minedew.fishing.encounter.MinigameTuning} before moving these. The meter's
  * drain is only ever eased, never raised: above about a 52% break-even nobody can keep a fish in
@@ -32,6 +41,15 @@ public enum FishingDifficulty implements StringRepresentable {
         .persistent(CODEC)
         .copyOnDeath()
         .buildAndRegister(Identifier.fromNamespaceAndPath(MinedewFishing.MOD_ID, "difficulty"));
+
+    /**
+     * The player's own pick, which only ever makes it easier than {@link #ceiling}. Absent means
+     * no pick: they fish at the ceiling.
+     */
+    public static final AttachmentType<FishingDifficulty> OWN = AttachmentRegistry.<FishingDifficulty>builder()
+        .persistent(CODEC)
+        .copyOnDeath()
+        .buildAndRegister(Identifier.fromNamespaceAndPath(MinedewFishing.MOD_ID, "own_difficulty"));
 
     public final String label;
     /** The bobber's height, times the fish's own. */
@@ -54,9 +72,28 @@ public enum FishingDifficulty implements StringRepresentable {
     /** Loads the class, which is what registers the attachment; it must happen at init. */
     public static void init() {}
 
+    /** What this player fishes at: their own pick when it is easier than the ceiling, else the ceiling. */
     public static FishingDifficulty of(ServerPlayer player) {
+        FishingDifficulty ceiling = ceiling(player);
+        FishingDifficulty own = player.getAttached(OWN);
+        return own != null && own.ordinal() < ceiling.ordinal() ? own : ceiling;
+    }
+
+    /** The hardest this player is made to fish: an op's level for them, or the server's. */
+    public static FishingDifficulty ceiling(ServerPlayer player) {
         FishingDifficulty chosen = player.getAttached(CHOSEN);
         return chosen != null ? chosen : FishingConfig.difficulty();
+    }
+
+    /** The player's own pick, or null for none. */
+    public static FishingDifficulty own(ServerPlayer player) {
+        return player.getAttached(OWN);
+    }
+
+    /** Null clears it, back to the ceiling. */
+    public static void chooseOwn(ServerPlayer player, FishingDifficulty difficulty) {
+        if (difficulty == null) player.removeAttached(OWN);
+        else player.setAttached(OWN, difficulty);
     }
 
     /** Null clears it, back to the server's. */

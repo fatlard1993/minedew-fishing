@@ -17,7 +17,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.commands.CommandPermissionLevels;
 /**
  * {@code /fishing difficulty}: anyone can ask what theirs is; ops set the server's, and one
- * player's over it ({@code server} hands a player back to the server's).
+ * player's over it ({@code server} hands a player back to the server's). A player's own easier
+ * pick is a setting on the mod's page, not a command here.
  */
 public final class FishingCommands {
     private FishingCommands() {}
@@ -54,6 +55,14 @@ public final class FishingCommands {
         ServerPlayer self = source.getPlayer();
         if (self != null && FishingDifficulty.chosen(self) != null) {
             lines.add("Yours is " + FishingDifficulty.chosen(self).label + ", set for you");
+        }
+        FishingDifficulty own = self == null ? null : FishingDifficulty.own(self);
+        if (own != null) {
+            lines.add(FishingDifficulty.of(self) == own
+                ? "You fish at " + own.label + ", your own pick"
+                : "Your own pick, " + own.label + ", is no easier than that, so it changes nothing");
+        } else if (self != null) {
+            lines.add("You can make it easier for yourself on Minedew Fishing's page of the mods menu");
         }
 
         if (CommandPermissionLevels.LEVEL_GAMEMASTERS.check(source.permissions())) {
