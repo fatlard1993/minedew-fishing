@@ -5,6 +5,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.2.13": [
+			"Any player can make the fishing fight easier for themselves, with Your fishing difficulty on the mod's page of the mods menu, no op needed, and the server's difficulty stays the hardest anyone fishes."
+		],
 		"1.2.12": [
 			"Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why.",
 			"Its commands say what they are for, on its page in the mod menu."
