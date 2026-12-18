@@ -4,11 +4,9 @@
 
 The moment a fish bites becomes a fight: set the hook, then hold the fish on a bar, Stardew Valley style.
 
-## Screenshots
-
 ![The fight: the fish on the water column, the catch meter beside it, and a clean strike's bonus](the-fight.png)
 
-## How It Works
+## How it works
 
 When a fish bites, an encounter begins.
 
@@ -38,7 +36,7 @@ Some fights surface a **treasure chest** partway in, at a fixed spot on the trac
 
 That is the whole gamble: every moment you spend on the chest is a moment the catch meter is draining. And the chest only pays out if you land the fish too. Going for it is a real decision, not free loot.
 
-## What's On The Line
+## What's on the line
 
 Thirty-three fish, and junk, and five more off the edge of the End. Which one bit is two questions.
 
@@ -71,7 +69,7 @@ Difficulty comes from **size**, not species. Every fish comes in Small, Medium, 
 
 Nothing grades a fish before the fight: a verdict up front gets small fights abandoned instead of finished. A big one announces itself by thrashing, which is a tell you earn rather than one you are given.
 
-### Off The Edge
+### Off the edge
 
 In the End, cast off the edge of an island. With nothing under the bobber all the way down, it stops six blocks below where you cast from and rides there on the void as it would on water: bobbing, ringed with portal light, and humming faintly. Bites come as they do on water, with something drawing a purple wake across the dark toward the line, and what comes up is the void's own. A bobber over anything at all, an island further down or a single block, falls to it as usual, and nowhere but the End does a line hang. It hangs only for a player who can see the fight; anyone else's line falls into the void, as it always has.
 
@@ -85,7 +83,7 @@ In the End, cast off the edge of an island. With nothing under the bobber all th
 
 The void is bottomless, so it pushes toward the bigger sizes the way deep water does, and the outer islands push again: further out is rarer and bigger. About one bite in seven is not a fish but what drifts off the islands: chorus fruit, popped chorus fruit, now and then an ender pearl, and very rarely a shulker shell. Those are vanilla's own proportions of fish, junk and treasure, Luck of the Sea included. A void fish is cut and cooked like any other: the eel and the gazer into oily fish, the rest into whitefish.
 
-### Shown Off
+### Shown off
 
 A landed fish does not go straight in the bag. It comes in on the line and is held up in front of you for a moment, side-on and dangling, so you can see what you caught (a trophy pufferfish puffs up while it is there), and then it is yours.
 
@@ -103,7 +101,7 @@ Cod and salmon, raw and cooked, are reskinned as **fillets**. It is there so the
 - Nothing is named or graded while you fight. Size shows in how hard it pulls, species in how it moves, and the name comes only when it is on the bank
 - Where you cast is what you catch. To find a fish, change the water: a colder river, a deeper pool, the same pond after dark or in the rain
 
-## The Fish In The World
+## The fish in the world
 
 The fish swimming in the world are the fish on the line. Each vanilla fish, the first time it loads, becomes whichever fish a bobber in that water would have caught, and looks it: a cod in a cold river is a perch, a salmon in a jungle river a dorado. It keeps that for good, and a bucket carries it. Every one wears the body of the vanilla fish it stands in for, so what it drops is unchanged: a walleye is a cod underneath, and cuts into whitefish.
 
@@ -113,7 +111,7 @@ Vanilla puts no fish at all in a pond or a swamp, so the mod adds some: cod to r
 
 A tab of advancements for catching them all. One for each family, naming its fish and where to look for them, one each for the pike, the sturgeon, the eel and the blobfish, **Off the Edge** for landing anything from the End's void, and two challenges: **Every Fish in the Sea**, for landing one of each of the thirty-three, and **Reef Survey**, for all twenty-two of the reef's named tropical fish.
 
-## Getting Better, And Getting Paid
+## Getting better, and getting paid
 
 **A bad run gets kinder.** Every fish that gets away makes the next one a little easier to land: the bar is a little taller, and the odds tilt a little toward a smaller fish. It keeps going for five losses in a row, by which point the bar is two-fifths taller than it started and a trophy is rare, and then it stops getting easier. Landing a fish clears it all at once. Junk counts for nothing either way, in either direction: a boot lost is a snag, not a fight. The run is kept with the world, so logging off in disgust and coming back tomorrow finds the fish still feeling generous.
 
@@ -121,7 +119,7 @@ A tab of advancements for catching them all. One for each family, naming its fis
 
 **Two advancements**, under vanilla's Fishy Business: The Big One for landing a large fish or bigger, and Trophy Catch for landing a trophy. The rest are in the Angler's Log.
 
-## Fishing Difficulty
+## Fishing difficulty
 
 On top of the size of the fish there are four difficulties: **Easiest**, **Easy**, **Normal** (the default) and **Hard**. The easier ones give a taller bar, a slower, calmer fish and a meter that drains slower; Hard gives a shorter bar and a quicker, jumpier fish, and leaves the meter as it is. Easiest is easy enough that a bar left parked mid-track lands some of the smaller fish, which for someone just learning is the point. A player's difficulty is fixed when the fish bites, so a change applies from the next one.
 
@@ -129,17 +127,17 @@ On top of the size of the fish there are four difficulties: **Easiest**, **Easy*
 
 `/fishing difficulty` says the server's difficulty, yours if an op set one for you, and your own pick.
 
-## The Fisherman Will Teach You
+## The fisherman will teach you
 
-With Village Quests installed, a fisherman can teach the minigame as a seven-lesson craft. Bring a cod, a salmon, a pufferfish and a tropical fish, and each lesson hands back how that catch moves on the bar. Then two live fish in a bucket: one of fresh water's own, for the lesson on how the water decides which fish bites, and a herring or one of its kin, for the one on how families move alike. Last, a nautilus shell. Finishing it earns a fishing rod.
+With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a fisherman can teach the minigame as a seven-lesson craft. Bring a cod, a salmon, a pufferfish and a tropical fish, and each lesson hands back how that catch moves on the bar. Then two live fish in a bucket: one of fresh water's own, for the lesson on how the water decides which fish bites, and a herring or one of its kin, for the one on how families move alike. Last, a nautilus shell. Finishing it earns a fishing rod.
 
-## A Pier On The Shore
+## A pier on the shore
 
 With [village-builder](https://github.com/fatlard1993/village-builder) installed, a village by the water may build a fishing pier, one at most. Builders offer it only to a village with somewhere for it: a stretch of shore within about forty blocks of the village's middle where open water runs straight out at least seven blocks and is deep enough at the end to fish. A village with no shore is never set gathering for one.
 
 The pier runs out from the nearest such shore, a plank deck three wide in the village's own wood on log piles driven down to the bed, railed down both sides and open at the end to cast from, with a lantern on each end post. Near the end stand the fisherman's barrel, so the village gets a fisherman, and a chest of the fisherman's stores. The water it stands in stays water: nothing is filled in to build it.
 
-## Other Things On The Line
+## Other things on the line
 
 Another mod can put something on the line that vanilla's fishing table never would. [Cobble Jaws](https://github.com/fatlard1993/cobble-jaws) does: in the ocean, now and then, the bite is a shark. Whatever it is fights by the same rules as a fish, with its own movement on the bar and its size rolled the same way, and it is only named once it is landed. A small shark is cut into whitefish like a cod. A big one is not landed at all: it comes up out of the water alive and **Surfaced** in red is the only warning you get.
 
@@ -152,7 +150,7 @@ Minedew Fishing is server-authoritative and entirely server-side. The whole stat
 - The player's click is the ordinary rod right-click, which the server already receives as a vanilla use packet. The mod observes it server-side during an encounter and cancels vanilla reeling. There is no custom packet and no client-reported timing.
 - The fight renders as a **Pandorical HUD overlay** driven entirely by declarative updates pushed from the server, including Pandorical's `particle_burst` component for the chest's capture ring, which the client animates itself off a phase clock rather than being fed per-tick. The hook set renders nothing at all: vanilla's own splash and dipped bobber are the prompt.
 
-**Pandorical is required on the server, and on the client for the minigame.** Vanilla clients can join: if a connecting player doesn't have Pandorical, this mod leaves their fishing hook alone entirely and vanilla's normal fishing behavior applies unmodified for that player. There is no fallback minigame or reduced-feature mode. A client without Pandorical also sees the vanilla cod and salmon rather than fillets, and the vanilla fish in the world rather than their new looks.
+**[Pandorical](https://github.com/fatlard1993/pandorical) is required on the server, beside [Fabric API](https://modrinth.com/mod/fabric-api), and on the client for the minigame.** Vanilla clients can join: if a connecting player doesn't have Pandorical, this mod leaves their fishing hook alone entirely and vanilla's normal fishing behavior applies unmodified for that player. There is no fallback minigame or reduced-feature mode. A client without Pandorical also sees the vanilla cod and salmon rather than fillets, and the vanilla fish in the world rather than their new looks.
 
 ### Fishing difficulty
 
@@ -165,7 +163,7 @@ The server's difficulty is `difficulty` in `config/minedew-fishing.properties` (
 
 ### Mods that do the same job
 
-Tide changes fishing and adds fish too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+Tide changes fishing and adds fish too. It is listed as a conflict in this mod's manifest, so the loader says so at startup.
 
 ### Development
 
