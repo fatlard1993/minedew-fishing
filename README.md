@@ -1,5 +1,7 @@
 # Minedew Fishing
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/minedew-fishing"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 The moment a fish bites becomes a fight: set the hook, then hold the fish on a bar, Stardew Valley style.
 
 ## Screenshots
