@@ -4,7 +4,7 @@
 
 The moment a fish bites becomes a fight: set the hook, then hold the fish on a bar, Stardew Valley style.
 
-![The fight: the fish on the water column, the catch meter beside it, and a clean strike's bonus](the-fight.png)
+![The fight: the fish on the water column, the catch meter beside it, and a clean strike's bonus](screenshots/the-fight.jpg)
 
 ## How it works
 
