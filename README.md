@@ -15,6 +15,10 @@ The moment a fish bites becomes a fight: set the hook, then hold the fish on a b
 - **Difficulty comes from size**, not species. Every fish comes in Small, Medium, Large and Trophy.
 - **Making it easier for yourself.** Pick **Your fishing difficulty** on Minedew Fishing's page of Pandorical's mods menu. No op needed.
 
+## Fishing derby
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, a preset can play a fishing derby: everyone fishes a pond dug into the arena against the clock, each fish landed on the bar scores, more for a bigger or rarer one, and the most points when time runs out wins. Free for all, or in teams with a pond each.
+
 ## Learn more
 
 - [The fight](docs/the-fight.md): setting the hook and the clean strike, the bar and the catch meter, and treasure.
@@ -22,6 +26,7 @@ The moment a fish bites becomes a fight: set the hook, then hold the fish on a b
 - [Off the edge](docs/off-the-edge.md): fishing the End's void, and its five fish.
 - [Tips](docs/tips.md): the hook set, rhythm, holding the use key, and finding a fish.
 - [Getting better, getting paid, and difficulty](docs/progress.md): the Angler's Log, a bad run getting kinder, experience by the fish, and the four difficulties.
+- [Fishing derby](docs/fishing-derby.md): the derby with PvP Dimensions, its ponds, what each fish scores and its settings.
 - [In the village](docs/villages.md): the fisherman's lessons with Village Quests, and the fishing pier Village Builder builds.
 
 ## For server owners

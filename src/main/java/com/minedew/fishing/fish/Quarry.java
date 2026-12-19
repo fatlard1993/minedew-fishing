@@ -62,6 +62,13 @@ public interface Quarry {
     }
 
     /**
+     * Whether a landed one is a find: few casts ever bring one up. A fishing derby scores it higher.
+     */
+    default boolean rare() {
+        return false;
+    }
+
+    /**
      * Whether this one comes out of the water alive rather than into the player's hands.
      *
      * <p>Return true having put whatever came up into the world yourself. The fight still counts as

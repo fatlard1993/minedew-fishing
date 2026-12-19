@@ -1,0 +1,27 @@
+{
+  "pvp_preset": 1,
+  "needs": [],
+  "preset": {
+    "name": "Fishing derby",
+    "icon": "minecraft:fishing_rod",
+    "goal": "game",
+    "game": "minedew-fishing:fishing_derby",
+    "pvp": false,
+    "game_mode": "adventure",
+    "mobs": "off",
+    "life": 5,
+    "size": 3,
+    "world": "overworld",
+    "shape": "flat",
+    "flat_features": false,
+    "structures": false,
+    "biome": "minecraft:plains",
+    "weather": "clear",
+    "spawn": "team",
+    "entry_kit": [
+      {"slot": 0, "item": {"id": "minecraft:fishing_rod", "count": 1, "components": {"minecraft:enchantments": {"minecraft:lure": 2, "minecraft:unbreaking": 3}}}},
+      {"slot": 1, "item": {"id": "minecraft:bread", "count": 8}}
+    ],
+    "respawn_kit": "entry"
+  }
+}

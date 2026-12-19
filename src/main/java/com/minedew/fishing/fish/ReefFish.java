@@ -78,4 +78,6 @@ public record ReefFish(TropicalFish.Variant variant) implements Quarry {
     @Override public Item getBonusItem() { return Fish.TROPICAL_FISH.getBonusItem(); }
     @Override public EntityType<?> getDisplayEntity() { return Fish.TROPICAL_FISH.getDisplayEntity(); }
     @Override public boolean isJunk() { return false; }
+    /** Off vanilla's tropical roll, two casts in a hundred. */
+    @Override public boolean rare() { return true; }
 }

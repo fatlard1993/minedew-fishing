@@ -112,6 +112,11 @@ public final class FishingEncounterManager {
         return ACTIVE.containsKey(uuid);
     }
 
+    /** The bite or fight this player is in, or null. */
+    public static @org.jspecify.annotations.Nullable FishingEncounter encounterOf(UUID uuid) {
+        return ACTIVE.get(uuid);
+    }
+
     /**
      * Whether the minigame overlay is on this player's screen right now.
      *
@@ -370,6 +375,8 @@ public final class FishingEncounterManager {
         if (!encounter.hooked.species().isJunk()) {
             MinedewFishing.FISH_LANDED.trigger(player, encounter.hooked.size(), encounter.hooked.species().catchId());
         }
+
+        com.minedew.fishing.api.MinedewFishingApi.landed(player, encounter.hooked);
 
         if (hook != null && !hook.isRemoved()) hook.discard();
         armRecastGuard(player);

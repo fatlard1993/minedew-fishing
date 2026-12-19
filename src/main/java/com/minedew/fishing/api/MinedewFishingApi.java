@@ -1,5 +1,6 @@
 package com.minedew.fishing.api;
 
+import com.minedew.fishing.fish.HookedCatch;
 import com.minedew.fishing.fish.Quarry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,6 +24,9 @@ import java.util.Set;
  *
  * <p>What comes back fights like anything else here. The size is rolled the same way, with rain,
  * deep water, night and a player's bad run all counted, and the fight's difficulty comes from it.
+ *
+ * <p>And hears every fight won, through {@link #addLanding}: what was landed and by whom, once the
+ * haul is on its way to them.
  */
 public final class MinedewFishingApi {
     private MinedewFishingApi() {}
@@ -35,7 +39,14 @@ public final class MinedewFishingApi {
         @Nullable Quarry bite(ServerLevel level, ServerPlayer player, FishingHook hook);
     }
 
+    @FunctionalInterface
+    public interface Landing {
+        /** A fight was won: junk included, and a quarry that came up alive rather than into the bag. */
+        void landed(ServerPlayer player, HookedCatch caught);
+    }
+
     private static final List<Biter> BITERS = new ArrayList<>();
+    private static final List<Landing> LANDINGS = new ArrayList<>();
 
     /**
      * Biters already reported as broken. One that throws throws on every bite, and saying so each
@@ -61,5 +72,22 @@ public final class MinedewFishingApi {
             }
         }
         return null;
+    }
+
+    public static void addLanding(Landing landing) {
+        LANDINGS.add(landing);
+    }
+
+    /** Tells every landing listener; one that throws is logged once and still told after that. */
+    public static void landed(ServerPlayer player, HookedCatch caught) {
+        for (Landing landing : LANDINGS) {
+            try {
+                landing.landed(player, caught);
+            } catch (RuntimeException error) {
+                if (COMPLAINED.add(landing.getClass())) {
+                    LOGGER.warn("[minedew-fishing] {} threw on a landing", landing.getClass().getName(), error);
+                }
+            }
+        }
     }
 }

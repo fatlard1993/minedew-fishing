@@ -214,6 +214,11 @@ public enum VoidFish implements Quarry {
     }
 
     @Override
+    public boolean rare() {
+        return this.weight <= Fish.RARE_WEIGHT;
+    }
+
+    @Override
     public boolean isJunk() {
         return false;
     }

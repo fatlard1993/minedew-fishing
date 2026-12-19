@@ -68,7 +68,9 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
 **API** (`api/`)
 - `MinedewFishingApi`: `addBiter` lets another mod take a bite before vanilla's table is rolled.
   Biters are asked in order and the first non-null `Quarry` wins; a biter that throws is logged once
-  and skipped after that. The size is still rolled here, so difficulty works the same
+  and skipped after that. The size is still rolled here, so difficulty works the same. `addLanding`
+  hears every fight won, junk included, from `FishingEncounterManager.succeed` once the haul is on
+  its way
 
 **Integration** (`integration/`)
 - `VillageQuestsLessons`: the fisherman's seven-lesson craft. The two bucket lessons read the fish
@@ -77,12 +79,29 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
   lessons done. Refers to Village Quests types directly, so it is only reached behind the
   `isModLoaded` check
 
+**Fishing derby** (`derby/`)
+- `FishingDerby`: a game of PvP Dimensions, declared as its `pvp-dimensions-game` entrypoint and so
+  loaded only beside it; the starting preset is `pvp-dimensions/games/fishing_derby.json`. Scores a
+  catch through `MinedewFishingApi.addLanding`, never a mixin of its own, so only a fight won on the
+  bar counts. A catch is worth its size tier, plus two for `Quarry.rare()`, or one under "each fish
+  counts one". Scores, best catches, the last leader told and the ponds dug are kept in the run's
+  `data()` under `minedew-fishing.derby`, and read back from it after a restart. The listener finds
+  a catch's run among the runs it has seen live, which are forgotten at `end` and when the server
+  stops
+- `Pond`: the pond dug on the square `GameRun.place` gives it: round, four deep in the middle and
+  two at the edge, on sand, with a dry sand rim. Dug on the first arrival of its side rather than at
+  `begin`, because a game is not told whether teams are on until someone of a team arrives. A
+  player standing where it is dug is moved to its bank
+
 **Fish** (`fish/`)
 - `Quarry`: what the fight and the payout read off the thing on the line. `FishSpecies` is the
   vanilla implementation; another mod's comes in through `MinedewFishingApi`. Two hooks with
   defaults: `dressDisplay` dresses the landing animation's mob (an overlay, a model), and
   `landAlive` lets a catch come up alive instead of being landed, in which case nothing is handed
-  over but a chest won alongside it and the reveal reads "Surfaced" instead of "Landed"
+  over but a chest won alongside it and the reveal reads "Surfaced" instead of "Landed". And
+  `rare`, false by default: a find few casts bring up, which a fishing derby scores higher. A `Fish`
+  is rare off the tropical roll or at a weight of 20 or under, a `VoidFish` at 20 or under, and
+  every `ReefFish`
 - `FishSpecies`: what vanilla's table handed over (cod, salmon, tropical fish, pufferfish, junk).
   Not rolled with invented odds: `HookedCatch` rolls vanilla's own `minecraft:gameplay/fishing`
   table and reads the identity back off the result. Junk fights as itself; the four fish defer to
@@ -429,6 +448,11 @@ xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest
 - `OwnDifficulty`: a player picks an easier difficulty for themselves through the settings
   command, as the player, and the next fish is fought at it. A pick harder than the server's, or
   than an op's level for them, changes nothing. Full level only
+- `DerbyPlays`: a fishing derby started from its own starting preset through PvP Dimensions, its
+  pond checked dug, and real fish caught in it by a hand on the server that casts, strikes and taps
+  through the rod's own use: free for all with harder fights scoring more, the points checked
+  against the fish and the win given at time up; then teams, each fish one, won at a target of two.
+  Full level only; the tests load `../pvp-dimensions`' jar
 - `Gallery`: fails if a fish in `Fish`, or one of vanilla's named tropical fish, is missing from the
   Angler's Log challenges; checks a cod let loose in a pond becomes a pond fish, wears its skin and
   keeps it through a bucket; and photographs every fish dressed (`gallery.png`) and a landed one on

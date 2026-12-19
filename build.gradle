@@ -127,3 +127,26 @@ dependencies {
 	gametestCompileOnly files(villageBuilderJar)
 	gametestRuntimeOnly files(villageBuilderJar)
 }
+
+// The fishing derby is a game of PvP Dimensions, compiled against its API and declared as its
+// entrypoint, so it loads only where that mod is installed. Resolved by the version pvp-dimensions
+// declares, for the same reason as village-builder below; on the tests' runtime to play a derby.
+dependencies {
+	def pvpProperties = file("../pvp-dimensions/gradle.properties")
+	if (!pvpProperties.exists()) {
+		throw new GradleException("../pvp-dimensions is not checked out beside this mod: the fishing derby" +
+			" compiles against it. Clone github.com/fatlard1993/pvp-dimensions next to this one.")
+	}
+	def pvpVersion = new Properties().with {
+		pvpProperties.withInputStream { load(it) }
+		getProperty("mod_version").trim()
+	}
+	def pvpJar = file("../pvp-dimensions/build/libs/pvp-dimensions-justfatlard-${pvpVersion}.jar")
+	if (!pvpJar.exists()) {
+		throw new GradleException("pvp-dimensions ${pvpVersion} is not built. Run `mc-build pvp-dimensions`" +
+			" (or ./gradlew build in ../pvp-dimensions) first: the fishing derby compiles against it.")
+	}
+	compileOnly files(pvpJar)
+	gametestCompileOnly files(pvpJar)
+	gametestRuntimeOnly files(pvpJar)
+}

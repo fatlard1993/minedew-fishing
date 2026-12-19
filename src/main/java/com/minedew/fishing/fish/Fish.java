@@ -144,6 +144,9 @@ public enum Fish implements Quarry {
         w -> w.ocean() && w.warm(),
         SLOW_FLOATER, 160, 45, 1.10F);
 
+    /** A weight at or under this is a rare fish: a third of cod's sixty. */
+    static final int RARE_WEIGHT = 20;
+
     private final String displayName;
     private final FishFamily family;
     private final FishSpecies rolledFrom;
@@ -307,6 +310,12 @@ public enum Fish implements Quarry {
     @Override
     public boolean isJunk() {
         return false;
+    }
+
+    /** A fish of the tropical roll, vanilla's two in a hundred, or one weighted {@link #RARE_WEIGHT} or under. */
+    @Override
+    public boolean rare() {
+        return this.rolledFrom == FishSpecies.TROPICAL_FISH || this.weight <= RARE_WEIGHT;
     }
 
     @Override
