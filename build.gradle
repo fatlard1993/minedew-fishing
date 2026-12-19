@@ -72,6 +72,11 @@ jar {
     from("README.md") {
         rename { "README_${project.base.archivesName.get()}.md" }
     }
+    // Its docs pages beside it, which the mods screen opens from the readme's links.
+    from("docs") {
+        include "*.md"
+        into { "docs_${project.base.archivesName.get()}" }
+    }
 }
 
 // The game window is 854x480 unless it is told otherwise, and a screenshot taken larger than the
