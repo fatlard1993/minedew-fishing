@@ -2,6 +2,8 @@
 
 With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) on the server, Minedew Fishing brings a game to play together: a fishing derby. Everyone fishes against the clock, every fish landed on the bar scores, and whoever has scored the most when time runs out wins.
 
+![A derby fish on the line from the pond's sandy bank: the fight's bar and catch meter on the right, the derby's clock across the top, and the angler's points and best fish so far along the bottom](../screenshots/fishing-derby.jpg)
+
 An admin makes a preset of it under **From other mods** among the kinds of match, or picks **Fishing derby** under **Played for**. A new one starts as a five minute derby on calm, flat grassland, with nobody able to hurt anybody and no mobs, and everyone handed a fishing rod with Lure II and some bread.
 
 ## How it's played

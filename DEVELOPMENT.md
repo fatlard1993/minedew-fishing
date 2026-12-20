@@ -452,7 +452,9 @@ xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest
   pond checked dug, and real fish caught in it by a hand on the server that casts, strikes and taps
   through the rod's own use: free for all with harder fights scoring more, the points checked
   against the fish and the win given at time up; then teams, each fish one, won at a target of two.
-  Full level only; the tests load `../pvp-dimensions`' jar
+  Full level only; the tests load `../pvp-dimensions`' jar. With `-Ppictures` it also takes the
+  derby page's picture, `screenshots/fishing-derby`, a fish fought from the bank after the first two
+  are in, the meter held short of full until the shot is taken; cropped with `mc-shots --crop 0,0,1920,860`
 - `Gallery`: fails if a fish in `Fish`, or one of vanilla's named tropical fish, is missing from the
   Angler's Log challenges; checks a cod let loose in a pond becomes a pond fish, wears its skin and
   keeps it through a bucket; and photographs every fish dressed (`gallery.png`) and a landed one on

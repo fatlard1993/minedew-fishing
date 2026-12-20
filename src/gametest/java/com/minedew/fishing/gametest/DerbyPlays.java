@@ -6,6 +6,8 @@ import com.minedew.fishing.encounter.FishingEncounter;
 import com.minedew.fishing.encounter.FishingEncounterManager;
 import com.minedew.fishing.encounter.MinigameTuning;
 import com.minedew.fishing.fish.HookedCatch;
+import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.gametest.Pictures;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.pvp_dimensions.api.ArenaGame;
 import justfatlard.pvp_dimensions.arena.Arena;
@@ -15,6 +17,7 @@ import justfatlard.pvp_dimensions.arena.Goals;
 import justfatlard.pvp_dimensions.preset.Preset;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -69,6 +72,7 @@ public final class DerbyPlays implements FabricClientGameTest {
 		int worth = Hand.landed.stream().mapToInt(FishingDerby::worth).sum();
 		String line = status(session);
 		check(line != null && line.startsWith(worth + " points. Best: "), "after " + Hand.labels() + " worth " + worth + ", the line is " + line);
+		if (Pictures.wanted()) picture(session, pond);
 
 		boolean crowned = ask(session, server -> Goals.timeUp(server, arena(session)));
 		check(crowned, "time ran out on a derby with one angler and " + worth + " points, and nobody won");
@@ -161,6 +165,47 @@ public final class DerbyPlays implements FabricClientGameTest {
 		}
 	}
 
+	/**
+	 * The docs' picture: the next fish fought from the bank, the bar up and the derby's points in
+	 * the corner. The hand holds the meter short of full until the shot is in, so the fish is still
+	 * on the line however long the frame takes to settle.
+	 */
+	private static void picture(Smoke.Session session, BlockPos[] pond) {
+		ClientGameTestContext context = session.context();
+		TestServerConnection connection = connection(session);
+		// The test client starts with the HUD hidden, and the bar and the scoreboard are the point.
+		context.setScreen(() -> null);
+		boolean hidden = context.computeOnClient(client -> client.gui.hud.isHidden());
+		if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
+		Hand.holding = true;
+		try {
+			Hand.bank = pond[1];
+			Hand.fishing = true;
+			waitFor(session, GIVE_UP, "a fish on the line for the picture", () -> ask(session, server -> {
+				FishingEncounter encounter = FishingEncounterManager.encounterOf(session.player().getUUID());
+				return encounter != null && !encounter.finished && !encounter.inHookSet() && encounter.fightTicks >= 10;
+			}));
+			// Pandorical's badge for the notices the derby left waiting would sit over the corner.
+			session.onServer(server -> PandoricalApi.hud().hide(session.player(), "pandorical:notices_badge"));
+			Pictures.shoot(context, connection, "fishing-derby");
+		} finally {
+			Hand.holding = false;
+			Hand.fishing = false;
+			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
+		}
+	}
+
+	/** The session's connection, which Pictures settles on and Smoke keeps to itself. */
+	private static TestServerConnection connection(Smoke.Session session) {
+		try {
+			java.lang.reflect.Field field = Smoke.Session.class.getDeclaredField("connection");
+			field.setAccessible(true);
+			return (TestServerConnection) field.get(session);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError("could not reach the session's connection for the picture", e);
+		}
+	}
+
 	private static void home(Smoke.Session session) {
 		waitFor(session, 1200, "the derby to close", () -> ask(session, server -> Arenas.of(session.player()) == null));
 	}
@@ -185,6 +230,8 @@ public final class DerbyPlays implements FabricClientGameTest {
 		static volatile UUID angler;
 		static volatile boolean fishing;
 		static volatile BlockPos bank;
+		/** For a picture: the meter kept short of full, so the fight lasts until the shot is in. */
+		static volatile boolean holding;
 		static final List<HookedCatch> landed = new java.util.concurrent.CopyOnWriteArrayList<>();
 		private static boolean registered;
 		private static int idle;
@@ -220,6 +267,7 @@ public final class DerbyPlays implements FabricClientGameTest {
 			if (encounter != null && !encounter.finished) {
 				idle = 0;
 				waiting = 0;
+				if (holding && encounter.progress > 0.7F) encounter.progress = 0.7F;
 				if (encounter.inHookSet() || encounter.fish.position() > encounter.bobberPosition + encounter.bobberSize * 0.5F) use(player);
 				return;
 			}
