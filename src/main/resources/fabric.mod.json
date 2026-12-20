@@ -31,6 +31,9 @@
 	"conflicts": {
 		"tide": "*"
 	},
+	"breaks": {
+		"pvp-dimensions-justfatlard": "<1.17.0"
+	},
 	"suggests": {
 		"village-quests-justfatlard": "*",
 		"village-builder": "*",
