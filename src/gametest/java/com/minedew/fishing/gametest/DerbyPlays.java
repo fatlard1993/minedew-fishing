@@ -90,6 +90,8 @@ public final class DerbyPlays implements FabricClientGameTest {
 		int team = ask(session, server -> arena(session).member(session.player().getUUID()).team);
 		check(team >= 0, "a player in a teams derby is on no team");
 		BlockPos[] pond = pond(session, "pond_" + team, FishingDerby.TEAM_POND_REACH);
+		// Nobody is on the other team, and its pond is dug all the same, as the derby began.
+		pond(session, "pond_" + (1 - team), FishingDerby.TEAM_POND_REACH);
 		check(("No fish yet, your team 0 fish").equals(status(session)), "a team's line before any catch is " + status(session));
 
 		fish(session, pond, 2, () -> ask(session, server -> {

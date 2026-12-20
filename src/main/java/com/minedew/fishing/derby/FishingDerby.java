@@ -113,13 +113,18 @@ public final class FishingDerby implements ArenaGame {
 		State state = new State();
 		STATES.put(run.id(), state);
 		run.data().remove(DATA);
+		ponds(run, state);
 	}
 
 	@Override
 	public void joined(GameRun run, ServerPlayer player) {
 		RUNS.put(run.id(), run);
 		State state = state(run);
-		pondFor(run, state, player);
+		Pond pond = state.ponds.get(pondName(run.team(player)));
+		if (pond != null && pond.holds(player.blockPosition())) {
+			BlockPos bank = pond.bank();
+			player.teleportTo(run.level(), bank.getX() + 0.5, bank.getY(), bank.getZ() + 0.5, java.util.Set.of(), 90F, 30F, true);
+		}
 		Angler angler = state.anglers.computeIfAbsent(player.getUUID(), id -> new Angler());
 		angler.name = player.getName().getString();
 		if (!MinigameHud.canRender(player)) {
@@ -131,8 +136,7 @@ public final class FishingDerby implements ArenaGame {
 	@Override
 	public void tick(GameRun run) {
 		RUNS.put(run.id(), run);
-		State state = state(run);
-		for (ServerPlayer player : run.players()) pondFor(run, state, player);
+		ponds(run, state(run));
 	}
 
 	@Override
@@ -213,7 +217,7 @@ public final class FishingDerby implements ArenaGame {
 		if (top != null && !top.equals(state.leader)) {
 			state.leader = top;
 			save(run, state);
-			run.tell(who(state, top) + " leads with " + count(run, scoreOf(state, top)));
+			run.tell(who(run, state, top) + " leads with " + count(run, scoreOf(state, top)));
 		}
 
 		int target = run.number(TARGET);
@@ -260,8 +264,8 @@ public final class FishingDerby implements ArenaGame {
 		return angler == null ? 0 : angler.points;
 	}
 
-	private static String who(State state, String who) {
-		if (who.startsWith("team:")) return "Team " + (Integer.parseInt(who.substring(5)) + 1);
+	private static String who(GameRun run, State state, String who) {
+		if (who.startsWith("team:")) return run.teamName(Integer.parseInt(who.substring(5)));
 		Angler angler = state.anglers.get(UUID.fromString(who));
 		return angler == null ? "Someone" : angler.name;
 	}
@@ -283,14 +287,22 @@ public final class FishingDerby implements ArenaGame {
 
 	// --- Ponds ---
 
+	private static String pondName(int team) {
+		return team < 0 ? "pond" : "pond_" + team;
+	}
+
+	/** Every side's pond not dug yet: all of them as the derby begins, and again for one that would not dig. */
+	private static void ponds(GameRun run, State state) {
+		if (run.teams() == 0) pondFor(run, state, -1);
+		for (int team = 0; team < run.teams(); team++) pondFor(run, state, team);
+	}
+
 	/**
-	 * The pond this player's side fishes, dug the first time someone of it is on the ground: the
-	 * middle one without teams, and with them one of the team's own, between where this player was
-	 * set down and the middle.
+	 * The pond a side fishes: the middle one without teams, and with them one of the team's own,
+	 * between its ground and the middle.
 	 */
-	private static void pondFor(GameRun run, State state, ServerPlayer player) {
-		int team = run.team(player);
-		String name = team < 0 ? "pond" : "pond_" + team;
+	private static void pondFor(GameRun run, State state, int team) {
+		String name = pondName(team);
 		if (state.ponds.containsKey(name)) return;
 		int middle = run.width() / 2;
 		int east = middle;
@@ -299,8 +311,9 @@ public final class FishingDerby implements ArenaGame {
 		if (team >= 0) {
 			reach = TEAM_POND_REACH;
 			BlockPos corner = run.at(0, 0, 0);
-			int fromEast = player.getBlockX() - corner.getX();
-			int fromSouth = player.getBlockZ() - corner.getZ();
+			BlockPos start = run.start(team);
+			int fromEast = start.getX() - corner.getX();
+			int fromSouth = start.getZ() - corner.getZ();
 			east = fromEast + (middle - fromEast) / 3;
 			south = fromSouth + (middle - fromSouth) / 3;
 		}
@@ -314,7 +327,11 @@ public final class FishingDerby implements ArenaGame {
 			}
 		}
 		Pond pond = new Pond(at, reach);
-		if (!pond.dig(run.level())) return;
+		if (!pond.dig(run.level())) {
+			// Its ground not loaded yet: let the square go, for the next second to claim afresh.
+			run.release(MinedewFishing.MOD_ID + ":" + name);
+			return;
+		}
 		state.ponds.put(name, pond);
 		save(run, state);
 		for (ServerPlayer standing : run.players()) {
