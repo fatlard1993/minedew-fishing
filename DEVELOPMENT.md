@@ -43,6 +43,9 @@ hook is left entirely to vanilla fishing. There is no fallback minigame.
   layout by origin; the provider draws it from the cache, so the two agree. The cache is emptied
   when the server stops. Village Builder places a sited plan verbatim, with no ground levelled.
   The `PierOnTheShore` gametest digs a pond and builds one; the tests load `../village-builder`'s jar
+  (build it first). With `-Ppictures`, `PierShowcase` takes the village page's picture,
+  `screenshots/pier`: a pond dug in a seeded world and the pier its finder sites there, cropped with
+  `mc-shots --crop 560,180,1500,760`.
 
 **Difficulty setting**
 - `FishingDifficulty`: `EASIEST`/`EASY`/`NORMAL`/`HARD`, each a set of multipliers on bar height,
