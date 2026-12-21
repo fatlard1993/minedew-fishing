@@ -5,6 +5,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.3.1": [
+			"Every side's pond is dug as the derby begins, a team's on its own ground, and a team is called by its name."
+		],
 		"1.3.0": [
 			"A fishing derby, with PvP Dimensions: everyone fishes a pond dug into the arena against the clock, each fish landed on the bar scores, more for a bigger or rarer one, and the most points when time runs out wins. Free for all, or teams with a pond each.",
 			"Other mods can hear every fish landed, and ask whether a catch is a rare one."
