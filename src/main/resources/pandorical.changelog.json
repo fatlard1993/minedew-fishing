@@ -5,6 +5,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.3.2": [
+			"The fisherman's lessons say where each fish lives and how it moves, in plain words."
+		],
 		"1.3.1": [
 			"Every side's pond is dug as the derby begins, a team's on its own ground, and a team is called by its name."
 		],
