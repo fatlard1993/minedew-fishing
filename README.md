@@ -38,7 +38,7 @@ Minedew Fishing is server-authoritative and entirely server-side. The whole stat
 - The player's click is the ordinary rod right-click, which the server already receives as a vanilla use packet. The mod observes it server-side during an encounter and cancels vanilla reeling. There is no custom packet and no client-reported timing.
 - The fight renders as a **Pandorical HUD overlay** driven entirely by declarative updates pushed from the server, including Pandorical's `particle_burst` component for the chest's capture ring, which the client animates itself off a phase clock rather than being fed per-tick. The hook set renders nothing at all: vanilla's own splash and dipped bobber are the prompt.
 
-**[Pandorical](https://github.com/fatlard1993/pandorical) is required on the server, beside [Fabric API](https://modrinth.com/mod/fabric-api), and on the client for the minigame.** Vanilla clients can join: if a connecting player doesn't have Pandorical, this mod leaves their fishing hook alone entirely and vanilla's normal fishing behavior applies unmodified for that player. There is no fallback minigame or reduced-feature mode. A client without Pandorical also sees the vanilla cod and salmon rather than fillets, and the vanilla fish in the world rather than their new looks.
+**[Pandorical](https://github.com/fatlard1993/pandorical) is required on the server, beside [Fabric API](https://modrinth.com/mod/fabric-api), and on every player's own game.** A server running it turns away a Java game without it. The minigame, the fillets and the fish's new looks are all drawn by it. For a player whose game cannot show the minigame, this mod leaves the fishing hook alone and vanilla's own fishing applies.
 
 ### Fishing difficulty
 
